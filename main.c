@@ -69,12 +69,6 @@ void perform_mac()
 void perform_simd1() {
     REG32(get_test1_addr(OFFSET_SIMD)) = 1;
 }
-void perform_relu() {
-    REG32(get_test1_addr(OFFSET_RELU)) = 1; 
-}
-void perform_leaky_relu() {
-    REG32(get_test1_addr(OFFSET_LEAKY_RELU)) = 1; 
-}
 
 int main() {    
 
@@ -84,7 +78,17 @@ int main() {
 	printf("\nY: %x", get_y());
 	perform_simd1();
 	printf("\nZ: %x\n", get_z());
+	return 0;
+}
 
+
+//void perform_relu() {
+//    REG32(get_test1_addr(OFFSET_RELU)) = 1; 
+//}
+//void perform_leaky_relu() {
+//    REG32(get_test1_addr(OFFSET_LEAKY_RELU)) = 1; 
+//}
+//int main() {    
     // Relu and Leaky ReLU test
 	// set_x(0x7F8020FF); 
     // printf("\nInput Feature Map: %x\n", get_x());
@@ -94,6 +98,4 @@ int main() {
     // printf("\nInput Feature Map: %x\n", get_x());
     // perform_leaky_relu();
 	// printf("Leaky ReLU Result: %x\n", get_z());
-    
-	return 0;
-}
+//}
